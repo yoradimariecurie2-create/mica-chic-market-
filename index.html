@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff69b4">
 <title>MICA CHIC MARKET - Le luxe a votre portee</title>
 <style>
 :root{--noir:#0B0B0B;--or:#D4AF77;--ivoire:#FAF7F0}
@@ -60,4 +60,4 @@ function ajouterProduitAdmin(){let nom=document.getElementById('fNom').value.tri
 function supprimerProduit(id){produits=produits.filter(p=>p.id!=id);save();afficher();renderAdmin()}
 function renderAdmin(){document.getElementById('countProd').innerText=produits.length;document.getElementById('adminList').innerHTML=produits.map(p=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span><b>${p.nom}</b><br><small>${p.prix.toLocaleString()} FCFA • Stock ${p.stock}</small></span><button class="btn2" onclick="supprimerProduit(${p.id})">Supprimer</button></div>`).join('')}
 afficher();renderAdmin();
-</script></body></html>
+</script></body></html><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
