@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICA CHIC MARKET - Le luxe a votre portee</title>
+<style>
+:root{--noir:#0B0B0B;--or:#D4AF77;--ivoire:#FAF7F0}
+*{box-sizing:border-box;font-family:system-ui} body{margin:0;background:var(--ivoire);color:var(--noir);padding-bottom:80px}
+header{background:var(--noir);color:white;padding:14px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--or);font-weight:800;letter-spacing:3px;font-size:20px}.logo span{color:white;font-weight:300;font-size:11px;letter-spacing:4px;display:block}
+input,select,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #ddd;margin:6px 0;background:white}
+.hero{background:var(--noir);color:white;padding:28px 20px;text-align:center}.hero h1{color:var(--or);font-size:30px;margin:0}
+.btn{background:var(--or);color:#000;border:none;padding:12px 20px;border-radius:999px;font-weight:700;cursor:pointer}.btn2{background:#0B0B0B;color:white;border:none;padding:10px 16px;border-radius:999px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);cursor:pointer}.card img{width:100%;height:170px;object-fit:cover}.card div{padding:10px}.prix{color:#B08D57;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;z-index:20}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid #ddd;background:white;cursor:pointer;white-space:nowrap}
+.page{display:none;padding:12px}.page.active{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:30;overflow:auto}.modal>div{background:white;margin:20px auto;max-width:520px;border-radius:20px;overflow:hidden}.modal img{width:100%;height:300px;object-fit:cover}.modal .content{padding:16px}
+.badge{display:inline-block;background:#FFF3D6;color:#8a6a2a;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.adminbox{background:white;border-radius:16px;padding:14px;margin:10px 0}.small{font-size:12px;color:#777}
+.contact{background:#0B0B0B;color:white;border-radius:16px;padding:16px;margin:12px}.contact a{color:#D4AF77}
+</style></head><body>
+<header><div class="logo">MICA<span>CHIC MARKET</span></div><div onclick="show('panier')" style="cursor:pointer">Panier <b id="nb">0</b></div></header>
+<div id="p-accueil" class="page active">
+<div style="padding:0 12px"><input id="search" placeholder="Rechercher robe, parfum, sac..." oninput="afficher()"></div>
+<section class="hero"><p>NOUVELLE COLLECTION 2027 - BOBO DIOULASSO</p><h1>Le luxe a votre portee.</h1><p>Revelez votre elegance. Decouvrez votre univers.</p><button class="btn" onclick="show('boutique')">Decouvrir la boutique</button><br><br><button class="btn2" onclick="show('contact')">Nous contacter</button></section>
+<div style="display:flex;gap:8px;padding:12px;overflow:auto"><button class="chip" onclick="filtreCat('tout')">Tout</button><button class="chip" onclick="filtreCat('Mode')">Mode</button><button class="chip" onclick="filtreCat('Beaute')">Beaute</button><button class="chip" onclick="filtreCat('Accessoires')">Accessoires</button></div>
+<div class="grid" id="shop"></div>
+<div class="contact"><h3>Contact MICA CHIC</h3><p>WhatsApp : <a href="https://wa.me/22677054528">+226 77 05 45 28</a><br>Email : <a href="mailto:yoradimariecurie2@gmail.com">yoradimariecurie2@gmail.com</a><br>Ville : Bobo Dioulasso, Burkina Faso<br>Paiement : Orange Money / Moov Money manuel</p><button class="btn" onclick="window.open('https://wa.me/22677054528')">Discuter sur WhatsApp</button> <button class="btn2" onclick="window.open('mailto:yoradimariecurie2@gmail.com')">Envoyer un Email</button></div>
+</div>
+<div id="p-boutique" class="page"><h2>Boutique Complete</h2><div class="grid" id="shop2"></div></div>
+<div id="p-panier" class="page"><h2>Ton Panier</h2><div id="items"></div><h3>Total: <span id="total">0</span> FCFA</h3><button class="btn" onclick="commander()">Commander via WhatsApp</button><br><br><button class="btn2" onclick="viderPanier()">Vider</button></div>
+<div id="p-admin" class="page"><h2>Espace Admin - MICA CHIC</h2><p class="small">Compte proprietaire : yoradimariecurie2@gmail.com<br>WhatsApp : +226 77 05 45 28</p><div class="adminbox"><h3>Ajouter un produit</h3><input id="fNom" placeholder="Nom *"><select id="fCat"><option>Mode</option><option>Beaute</option><option>Accessoires</option></select><input id="fPrix" type="number" placeholder="Prix FCFA *"><input id="fStock" type="number" placeholder="Stock"><input id="fTaille" placeholder="Tailles / Couleurs"><input id="fImg" placeholder="Lien photo"><textarea id="fDesc" placeholder="Description"></textarea><button class="btn" onclick="ajouterProduitAdmin()">+ Ajouter</button></div><div class="adminbox"><h3>Mes produits (<span id="countProd">0</span>)</h3><div id="adminList"></div></div></div>
+<div id="p-contact" class="page"><h2>Contact & A propos</h2><div class="adminbox"><p><b>MICA CHIC MARKET</b><br>Le luxe a votre portee.<br><br>Proprietaire : Marie Curie Yoradi<br>Email : yoradimariecurie2@gmail.com<br>WhatsApp : +226 77 05 45 28<br>Bobo Dioulasso, Burkina Faso<br><br>Livraison : Bobo Dioulasso + envoi national sur discussion WhatsApp.<br>Paiement V1 : Orange Money / Moov Money manuel, confirmation par WhatsApp.</p><button class="btn" onclick="window.open('https://wa.me/22677054528?text='+encodeURIComponent('Bonjour MICA CHIC'))">WhatsApp</button> <button class="btn2" onclick="window.open('mailto:yoradimariecurie2@gmail.com')">Email</button></div></div>
+<nav><span onclick="show('accueil')">Accueil</span><span onclick="show('boutique')">Boutique</span><span onclick="show('panier')">Panier</span><span onclick="show('admin')">Admin</span><span onclick="show('contact')">Contact</span></nav>
+<div class="modal" id="modal"><div><img id="mImg"><div class="content"><span class="badge" id="mCat"></span><h2 id="mNom"></h2><p id="mDesc"></p><p><b>Taille:</b> <span id="mTaille"></span><br><b>Stock:</b> <span id="mStock"></span></p><h3 class="prix" id="mPrix"></h3><button class="btn" style="width:100%" onclick="ajouterDepuisFiche()">Ajouter au panier</button><br><br><button class="btn2" style="width:100%" onclick="fermerModal()">Fermer</button></div></div></div>
+<div style="text-align:center;padding:16px;font-size:12px;color:#888">© 2027 MICA CHIC MARKET • yoradimariecurie2@gmail.com • +226 77 05 45 28 • Bobo Dioulasso</div>
+<script>
+let defaut=[
+{id:1,nom:"Robe Elegance Or",cat:"Mode",prix:25000,stock:8,taille:"S M L",desc:"Robe elegante pour ceremonie et soiree.",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700"},
+{id:2,nom:"Parfum MICA N1",cat:"Beaute",prix:18000,stock:15,taille:"50ml",desc:"Parfum signature MICA CHIC.",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=700"},
+{id:3,nom:"Sac Chic Noir",cat:"Accessoires",prix:32000,stock:5,taille:"Unique",desc:"Sac chic cuir premium.",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"},
+{id:4,nom:"Ensemble Ceremonie",cat:"Mode",prix:45000,stock:4,taille:"S M L XL",desc:"Ensemble complet ceremonie.",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700"},
+{id:5,nom:"Montre Doree MICA",cat:"Accessoires",prix:28000,stock:10,taille:"Unique",desc:"Montre doree raffinee.",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"},
+{id:6,nom:"Coffret Beaute Prestige",cat:"Beaute",prix:35000,stock:6,taille:"Coffret 3 pieces",desc:"Coffret cadeau beaute.",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"},
+];
+let produits=JSON.parse(localStorage.getItem('mica_produits')||'null')||defaut;
+let panier=[],catActuelle='tout',produitActuel=null;
+function save(){localStorage.setItem('mica_produits',JSON.stringify(produits))}
+function show(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let m={accueil:'p-accueil',boutique:'p-boutique',panier:'p-panier',admin:'p-admin',contact:'p-contact'};document.getElementById(m[n]).classList.add('active');if(n=='panier')renderPanier();if(n=='admin')renderAdmin();window.scrollTo(0,0)}
+function card(p){return `<div class="card" onclick="ouvrirFiche(${p.id})"><img src="${p.img}"><div><b>${p.nom}</b><br><small>${p.cat} • Stock ${p.stock}</small><br><span class="prix">${p.prix.toLocaleString()} FCFA</span><br><button class="btn" style="margin-top:8px;width:100%" onclick="event.stopPropagation();ajouter(${p.id})">Ajouter</button></div></div>`}
+function afficher(){let q=(document.getElementById('search').value||'').toLowerCase();let l=produits.filter(p=>(catActuelle=='tout'||p.cat==catActuelle)&&p.nom.toLowerCase().includes(q));document.getElementById('shop').innerHTML=l.map(card).join('');document.getElementById('shop2').innerHTML=produits.map(card).join('')}
+function filtreCat(c){catActuelle=c;afficher()}
+function ouvrirFiche(id){produitActuel=produits.find(p=>p.id==id);document.getElementById('mImg').src=produitActuel.img;document.getElementById('mNom').innerText=produitActuel.nom;document.getElementById('mCat').innerText=produitActuel.cat;document.getElementById('mDesc').innerText=produitActuel.desc;document.getElementById('mTaille').innerText=produitActuel.taille;document.getElementById('mStock').innerText=produitActuel.stock;document.getElementById('mPrix').innerText=produitActuel.prix.toLocaleString()+' FCFA';document.getElementById('modal').style.display='block'}
+function fermerModal(){document.getElementById('modal').style.display='none'}
+function ajouter(id){let p=produits.find(x=>x.id==id);panier.push(p);document.getElementById('nb').innerText=panier.length;alert('Ajoute : '+p.nom)}
+function ajouterDepuisFiche(){panier.push(produitActuel);document.getElementById('nb').innerText=panier.length;fermerModal()}
+function renderPanier(){let t=0;document.getElementById('items').innerHTML=panier.map(p=>{t+=p.prix;return `<div style="background:white;padding:10px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between"><span>${p.nom}</span><b>${p.prix.toLocaleString()} FCFA</b></div>`}).join('')||'Panier vide';document.getElementById('total').innerText=t.toLocaleString()}
+function viderPanier(){panier=[];document.getElementById('nb').innerText=0;renderPanier()}
+function commander(){if(!panier.length){alert('Panier vide');return}let msg=encodeURIComponent("Bonjour MICA CHIC, je veux commander :\n"+panier.map(p=>p.nom+" - "+p.prix+" FCFA").join("\n")+"\nTotal: "+panier.reduce((a,b)=>a+b.prix,0)+" FCFA");window.open("https://wa.me/22677054528?text="+msg)}
+function ajouterProduitAdmin(){let nom=document.getElementById('fNom').value.trim(),prix=parseInt(document.getElementById('fPrix').value);if(!nom||!prix){alert('Nom + Prix obligatoires');return}produits.unshift({id:Date.now(),nom,cat:document.getElementById('fCat').value,prix,stock:parseInt(document.getElementById('fStock').value||10),taille:document.getElementById('fTaille').value||'Unique',desc:document.getElementById('fDesc').value||'Produit MICA CHIC',img:document.getElementById('fImg').value||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700'});save();afficher();renderAdmin();alert('Produit ajoute !')}
+function supprimerProduit(id){produits=produits.filter(p=>p.id!=id);save();afficher();renderAdmin()}
+function renderAdmin(){document.getElementById('countProd').innerText=produits.length;document.getElementById('adminList').innerHTML=produits.map(p=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span><b>${p.nom}</b><br><small>${p.prix.toLocaleString()} FCFA • Stock ${p.stock}</small></span><button class="btn2" onclick="supprimerProduit(${p.id})">Supprimer</button></div>`).join('')}
+afficher();renderAdmin();
+</script></body></html>
